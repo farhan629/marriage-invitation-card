@@ -1,0 +1,173 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.invitation-section {
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+    $ivory-base;
+}
+
+.invitation-card-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(197, 155, 39, 0.55);
+  border-radius: 26px;
+  box-shadow: 
+    0 20px 50px rgba(7, 35, 30, 0.08),
+    0 0 25px rgba(212, 175, 55, 0.15),
+    inset 0 0 40px rgba(248, 244, 236, 0.5);
+  padding: 4rem 3.2rem;
+  position: relative;
+  text-align: center;
+
+  // Double thin gold border
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(197, 155, 39, 0.3);
+    border-radius: 18px;
+    pointer-events: none;
+  }
+
+  @include mobile {
+    padding: 2.5rem 1.4rem;
+  }
+}
+
+.card-arch-top,
+.card-arch-bottom {
+  display: flex;
+  justify-content: center;
+  color: $gold-rich;
+  opacity: 0.95;
+  margin-bottom: 1.4rem;
+
+  .arch-filigree-svg {
+    width: 230px;
+    height: auto;
+  }
+}
+
+.card-arch-bottom {
+  margin-top: 1.8rem;
+  margin-bottom: 0;
+}
+
+.arabic-bismillah {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: $emerald-deep;
+  line-height: 1.5;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.bismillah-translation {
+  font-size: 1rem;
+  font-style: italic;
+  color: $gold-dark;
+  font-weight: 500;
+  margin-bottom: 1.4rem;
+}
+
+.card-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 1.8rem auto;
+
+  .divider-line {
+    width: 70px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $gold-rich, transparent);
+  }
+
+  .divider-icon {
+    color: $gold-rich;
+    font-size: 0.9rem;
+  }
+}
+
+.greeting-block {
+  margin-bottom: 2.2rem;
+
+  .greeting-arabic {
+    font-size: clamp(1.2rem, 3.2vw, 1.5rem);
+    font-weight: 600;
+    color: $emerald-deep;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+  }
+
+  .greeting-sub {
+    font-size: 0.88rem;
+    color: $text-secondary;
+    letter-spacing: 0.05em;
+  }
+}
+
+.hosts-block {
+  margin-bottom: 2.4rem;
+
+  .hosts-names {
+    font-size: clamp(1.4rem, 3.8vw, 1.9rem);
+    font-weight: 600;
+    color: $emerald-deep;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.8rem;
+  }
+
+  .cordial-invite {
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    color: $text-body;
+    line-height: 1.75;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+.honored-couple {
+  margin: 2.8rem 0;
+
+  .couple-highlight-frame {
+    display: inline-block;
+    padding: 1.8rem 3rem;
+    background: linear-gradient(135deg, rgba(7, 35, 30, 0.03) 0%, rgba(212, 175, 55, 0.08) 100%);
+    border: 1.5px solid rgba(197, 155, 39, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(7, 35, 30, 0.04);
+
+    @include mobile {
+      padding: 1.4rem 1.2rem;
+      width: 100%;
+    }
+  }
+
+  .honored-groom,
+  .honored-bride {
+    font-size: clamp(1.5rem, 4.2vw, 2.1rem);
+    font-weight: 600;
+    color: $emerald-deep;
+    letter-spacing: 0.03em;
+  }
+
+  .union-with {
+    font-size: 1.8rem;
+    font-style: italic;
+    color: $gold-rich;
+    margin: 0.35rem 0;
+    display: block;
+  }
+}
+
+.closing-warmth {
+  font-size: clamp(1.05rem, 2.6vw, 1.2rem);
+  font-style: italic;
+  color: $text-secondary;
+  max-width: 660px;
+  margin: 1.8rem auto 0;
+  line-height: 1.65;
+}

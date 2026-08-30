@@ -1,0 +1,104 @@
+<section id="tamil-card" class="tamil-invitation-section" role="region" aria-label="Traditional Tamil Wedding Invitation">
+  <div class="section-wrapper">
+    
+    <!-- Section Identifier -->
+    <span class="section-number animate-fade-up">{{ content().tamilInvitation.sectionNum }}</span>
+    <h2 class="section-title font-tamil animate-fade-up delay-100">{{ content().tamilInvitation.title }}</h2>
+    <p class="section-subtitle font-tamil animate-fade-up delay-200">{{ content().tamilInvitation.badge }}</p>
+
+    <!-- Traditional Tamil Card Wrapper -->
+    <div class="tamil-card-wrap animate-fade-up delay-300">
+      
+      <!-- Top Traditional Arch Filigree -->
+      <div class="tamil-card-top-arch">
+        <svg class="arch-filigree-svg" width="240" height="46" viewBox="0 0 260 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 40 Q 130 5, 250 40" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="130" cy="18" r="3" fill="currentColor" />
+          <path d="M125 10 C125 7, 135 7, 135 10 C135 15, 125 15, 125 10" stroke="currentColor" stroke-width="1" />
+        </svg>
+      </div>
+
+      <div class="tamil-card-content font-tamil">
+        
+        <!-- Bismillah -->
+        <p class="tamil-bismillah-arabic font-arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="tamil-bismillah-ta">{{ content().tamilInvitation.bismillah }}</p>
+
+        <!-- Traditional Greeting -->
+        <div class="tamil-greeting-block">
+          <p class="greeting-ta">{{ content().tamilInvitation.greeting }}</p>
+          <p class="announcement-ta">{{ content().tamilInvitation.announcement }}</p>
+        </div>
+
+        <div class="tamil-card-divider">
+          <span class="line"></span>
+          <span class="star">✦</span>
+          <span class="line"></span>
+        </div>
+
+        <!-- Groom Profile Block -->
+        <div class="tamil-person-block groom-tamil-block">
+          <span class="person-badge font-royal">{{ content().tamilInvitation.groomLabel }}</span>
+          <h3 class="person-name">{{ content().tamilInvitation.groomName }}</h3>
+          <p class="person-designation">{{ content().tamilInvitation.groomDetails }}</p>
+          <p class="person-lineage">{{ content().tamilInvitation.groomParents }}</p>
+        </div>
+
+        <!-- Traditional Knot Symbol -->
+        <div class="tamil-knot-symbol">
+          <span class="knot-and">இணையும் நன்மங்கலம்</span>
+        </div>
+
+        <!-- Bride Profile Block -->
+        <div class="tamil-person-block bride-tamil-block">
+          <span class="person-badge font-royal">{{ content().tamilInvitation.brideLabel }}</span>
+          <h3 class="person-name">{{ content().tamilInvitation.brideName }}</h3>
+          <p class="person-designation">{{ content().tamilInvitation.brideDetails }}</p>
+          <p class="person-lineage">{{ content().tamilInvitation.brideParents }}</p>
+        </div>
+
+        <div class="tamil-card-divider">
+          <span class="line"></span>
+          <span class="star">✦</span>
+          <span class="line"></span>
+        </div>
+
+        <!-- Date & Venue Highlight Boxes -->
+        <div class="event-summary-boxes">
+          <div class="summary-box">
+            <span class="box-label">{{ content().tamilInvitation.eventTimeLabel }}</span>
+            <p class="box-val highlight-val">{{ content().tamilInvitation.eventTimeValue }}</p>
+          </div>
+
+          <div class="summary-box">
+            <span class="box-label">{{ content().tamilInvitation.eventVenueLabel }}</span>
+            @for (line of content().tamilInvitation.eventVenueValue; track line) {
+              <p class="box-val">{{ line }}</p>
+            }
+          </div>
+        </div>
+
+        <!-- Closing Blessing Request -->
+        <div class="tamil-closing-request">
+          <p class="closing-msg">{{ content().tamilInvitation.invitationClosing }}</p>
+          
+          <div class="compliments-footer">
+            <span class="compliments-label">வருகையை அன்போடு நாடும்:</span>
+            <p class="compliments-family">{{ content().tamilInvitation.complimentsFrom }}</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Traditional Arch -->
+      <div class="tamil-card-bottom-arch">
+        <svg class="arch-filigree-svg" width="240" height="28" viewBox="0 0 260 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 10 Q 130 30, 250 10" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="130" cy="22" r="3" fill="currentColor" />
+        </svg>
+      </div>
+
+    </div>
+
+  </div>
+</section>

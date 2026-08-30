@@ -1,0 +1,49 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-container">
+    
+    <!-- Monogram Circle -->
+    <div class="footer-monogram font-royal">
+      <span>A <span class="heart">♥</span> S</span>
+    </div>
+
+    <!-- Blessings Line -->
+    <p class="footer-love font-royal">{{ content().footer.withLove }}</p>
+    <h3 class="footer-names font-display-serif">{{ content().footer.coupleNames }}</h3>
+    <p class="footer-date-city font-royal">{{ content().footer.dateCity }}</p>
+
+    <!-- Subtle Islamic Ornamental Divider -->
+    <div class="footer-divider" aria-hidden="true">
+      <svg class="divider-svg" width="150" height="20" viewBox="0 0 160 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 10 L65 10 M95 10 L150 10" stroke="currentColor" stroke-width="1.2" />
+        <polygon points="80,5 84,10 80,15 76,10" fill="currentColor" />
+        <circle cx="70" cy="10" r="2" fill="currentColor" />
+        <circle cx="90" cy="10" r="2" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- Actions -->
+    <div class="footer-actions">
+      <button type="button" class="footer-btn share-action" (click)="share()">
+        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>{{ content().footer.shareBtn }}</span>
+      </button>
+
+      <button type="button" class="footer-btn top-action" (click)="scrollToTop()">
+        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polyline points="18 15 12 9 6 15"/>
+        </svg>
+        <span>{{ content().footer.backToTop }}</span>
+      </button>
+    </div>
+
+    <!-- Sacred Closing Invocation -->
+    <p class="arabic-closing font-arabic">والحمد لله رب العالمين</p>
+
+  </div>
+</footer>

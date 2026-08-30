@@ -1,0 +1,169 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.event-section {
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 100%, rgba(7, 35, 30, 0.05) 0%, transparent 60%),
+    $ivory-base;
+}
+
+.event-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1080px;
+  margin: 0 auto 3.2rem;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+}
+
+.event-card {
+  @include luxury-card;
+  padding: 3rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #FFFFFF;
+
+  @include mobile {
+    padding: 2.2rem 1.4rem;
+  }
+
+  // Center Nikah Card in Rich Royal Emerald Velvet
+  &.featured-event-card {
+    background: linear-gradient(155deg, #07231E 0%, #0B332B 60%, #041411 100%);
+    border-color: #D4AF37;
+    box-shadow: 0 18px 45px rgba(4, 20, 17, 0.4), 0 0 25px rgba(212, 175, 55, 0.3);
+    transform: translateY(-6px);
+    color: #FFFFFF;
+
+    &::before {
+      border-color: rgba(242, 222, 156, 0.3);
+    }
+
+    .event-icon-circle {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: #D4AF37;
+      color: #FFF6DF;
+    }
+
+    .card-label {
+      color: #E8CF82;
+    }
+
+    .card-highlight {
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-detail {
+      color: #FFF6DF;
+    }
+
+    @include tablet {
+      transform: none;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 50px rgba(7, 35, 30, 0.14);
+  }
+}
+
+.event-icon-circle {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgba(7, 35, 30, 0.05);
+  border: 1.5px solid rgba(197, 155, 39, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $emerald-deep;
+  margin-bottom: 1.4rem;
+
+  .icon-svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.card-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: $gold-dark;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.card-highlight {
+  font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+  font-weight: 700;
+  color: $emerald-deep;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.card-detail {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: $text-secondary;
+  letter-spacing: 0.05em;
+}
+
+.address-lines {
+  .addr-line {
+    font-size: 0.9rem;
+    color: $text-body;
+    line-height: 1.5;
+  }
+}
+
+.event-actions-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.action-btn {
+  @include luxury-btn;
+  font-size: 0.85rem;
+  padding: 0.9rem 1.8rem;
+
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &.ics-action-btn {
+    background: #FFFFFF;
+    color: $emerald-deep;
+    border-color: rgba(197, 155, 39, 0.6);
+    box-shadow: $shadow-sm;
+
+    &:hover {
+      background: linear-gradient(135deg, #07231E 0%, #0B332B 100%);
+      color: #FFF6DF;
+      border-color: #D4AF37;
+    }
+  }
+
+  &.directions-action-btn {
+    background: linear-gradient(135deg, #C59B27 0%, #8E6814 100%);
+    color: #FFFFFF;
+    border-color: #F2DE9C;
+
+    &:hover {
+      background: linear-gradient(135deg, #D4AF37 0%, #C59B27 100%);
+    }
+  }
+}

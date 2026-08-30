@@ -1,0 +1,95 @@
+<header id="hero" class="hero-section" role="banner">
+  <!-- Royal Islamic Geometric Lattice & Ambient Radiance -->
+  <div class="islamic-geo-bg" aria-hidden="true"></div>
+  <div class="radial-ambient-glow" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Golden Embers -->
+  <div class="particles-wrap" aria-hidden="true">
+    <div class="particle p-1"></div>
+    <div class="particle p-2"></div>
+    <div class="particle p-3"></div>
+    <div class="particle p-4"></div>
+    <div class="particle p-5"></div>
+    <div class="particle p-6"></div>
+  </div>
+
+  <div class="hero-inner">
+    
+    <!-- Royal Showcase Card with Arch & Gold Foil Borders -->
+    <div class="hero-royal-card animate-fade-up">
+      
+      <!-- Section Identifier -->
+      <span class="section-number">{{ content().hero.sectionNum }}</span>
+
+      <!-- Top Delicate Arch Ornament -->
+      <div class="hero-arch-ornament" aria-hidden="true">
+        <svg class="arch-svg" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 42 C50 8, 150 8, 190 42" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M25 42 C60 16, 140 16, 175 42" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" />
+          <circle cx="100" cy="14" r="3.5" fill="currentColor" />
+          <polygon points="100,3 103,10 100,7 97,10" fill="currentColor" />
+        </svg>
+      </div>
+
+      <!-- Sacred Bismillah Arabic Calligraphy -->
+      <div class="bismillah-container">
+        <h2 class="bismillah-arabic font-arabic">{{ content().hero.bismillahArabic }}</h2>
+        <p class="bismillah-blessing font-royal">{{ content().hero.blessingText }}</p>
+      </div>
+
+      <!-- Center Ornamental Monogram Seal -->
+      <div class="monogram-badge">
+        <div class="badge-ring">
+          <span class="badge-text font-royal">A <span class="heart-accent">♥</span> S</span>
+          <span class="badge-sub font-royal">NIKAH</span>
+        </div>
+      </div>
+
+      <!-- Main Couple Name Typography -->
+      <div class="couple-title-wrap">
+        <div class="name-frame">
+          <h1 class="groom-name">
+            {{ content().hero.groomName }}
+          </h1>
+          
+          <div class="name-divider">
+            <span class="line"></span>
+            <span class="symbol font-display-serif">&</span>
+            <span class="line"></span>
+          </div>
+
+          <h1 class="bride-name">
+            {{ content().hero.brideName }}
+          </h1>
+        </div>
+      </div>
+
+      <!-- Ceremony Date & Venue Summary -->
+      <div class="hero-details-wrap">
+        <div class="ceremony-pill font-royal">
+          <span class="pill-dot">✦</span>
+          <span class="pill-title">{{ content().hero.ceremonyTitle }}</span>
+          <span class="pill-dot">✦</span>
+        </div>
+        
+        <p class="hero-date font-display-serif">{{ content().hero.date }}</p>
+        <p class="hero-venue font-royal">{{ content().hero.venueShort }}</p>
+      </div>
+
+      <!-- Bottom Scroll Indicator -->
+      <div class="scroll-prompt">
+        <button type="button" class="scroll-btn" (click)="scrollToInvitation()" aria-label="Scroll to Invitation">
+          <span class="scroll-label font-royal">{{ content().hero.scrollHint }}</span>
+          <div class="scroll-icon-wrap">
+            <svg class="scroll-mouse" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="2" y="2" width="20" height="32" rx="10"/>
+              <line class="scroll-wheel" x1="12" y1="8" x2="12" y2="14"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</header>

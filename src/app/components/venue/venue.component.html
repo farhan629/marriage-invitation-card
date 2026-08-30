@@ -1,0 +1,68 @@
+<section id="venue" class="venue-section" role="region" aria-label="Venue and Location">
+  <div class="section-wrapper">
+    
+    <!-- Section Identifier -->
+    <span class="section-number animate-fade-up">{{ content().venue.sectionNum }}</span>
+    <h2 class="section-title animate-fade-up delay-100">{{ content().venue.title }}</h2>
+    <p class="section-subtitle animate-fade-up delay-200">{{ content().venue.subtitle }}</p>
+
+    <!-- Venue Card & Map Container -->
+    <div class="venue-main-card animate-fade-up delay-300">
+      
+      <!-- Top Venue Details Header -->
+      <div class="venue-header">
+        <div class="venue-badge font-royal">
+          <span class="dot">✦</span>
+          <span>WEDDING VENUE</span>
+          <span class="dot">✦</span>
+        </div>
+        <h3 class="hall-name font-display-serif">{{ content().venue.hallName }}</h3>
+        
+        <div class="address-box">
+          @for (line of content().venue.addressLines; track line) {
+            <p class="address-line">{{ line }}</p>
+          }
+          <p class="landmark-tag font-royal">{{ content().venue.landmark }}</p>
+        </div>
+      </div>
+
+      <!-- Framed Map Embed Wrapper -->
+      <div class="map-frame-wrapper">
+        <iframe
+          [src]="mapEmbedUrl"
+          class="map-iframe"
+          title="Google Map location for Raja Prabha Mahal, Madurai"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="venue-actions">
+        <button 
+          type="button" 
+          class="map-btn direct-maps-btn"
+          (click)="openGoogleMaps()">
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          <span>{{ content().venue.getDirections }}</span>
+        </button>
+
+        <button 
+          type="button" 
+          class="map-btn copy-addr-btn"
+          (click)="copyVenueAddress()">
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>{{ content().venue.copyAddress }}</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>

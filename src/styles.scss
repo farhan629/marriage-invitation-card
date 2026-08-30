@@ -1,0 +1,185 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+@use 'styles/animations' as *;
+
+:root {
+  --ivory-pure: #FFFFFF;
+  --ivory-light: #FDFBF7;
+  --ivory-base: #F8F4EC;
+  --emerald-deep: #07231E;
+  --emerald-dark: #0B332B;
+  --emerald-base: #114B3E;
+  --gold-base: #D4AF37;
+  --gold-rich: #C59B27;
+  --gold-dark: #8E6814;
+  --gold-sparkle: #FFF3D1;
+  --text-headline: #07231E;
+  --text-body: #242624;
+  --text-muted: #6B6E6A;
+
+  --font-display-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-royal: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-tamil-serif: 'Noto Serif Tamil', 'Noto Sans Tamil', serif;
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: #F8F4EC;
+}
+
+body {
+  font-family: $font-sans;
+  color: $text-body;
+  background-color: #F8F4EC;
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+// Sophisticated Royal Wedding Paper Background Texture
+.luxury-paper {
+  background-color: #F8F4EC;
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(212, 175, 55, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 90% 85%, rgba(7, 35, 30, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 253, 248, 0.9) 0%, transparent 100%);
+  background-attachment: fixed;
+}
+
+// Custom Luxury Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFE9DC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D4AF37, #0B332B);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C59B27;
+}
+
+// Selection Highlight
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+  color: #07231E;
+}
+
+// Typography Global Classes
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display-serif;
+  font-weight: 600;
+  color: $text-headline;
+  line-height: 1.2;
+}
+
+.font-royal {
+  font-family: $font-royal;
+}
+
+.font-tamil {
+  font-family: $font-tamil-serif;
+}
+
+.font-arabic {
+  font-family: $font-arabic;
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+.gold-text {
+  @include gold-text;
+}
+
+.gold-text-bright {
+  @include gold-text-bright;
+}
+
+// Section Wrappers
+.section-wrapper {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem;
+  position: relative;
+
+  @include mobile {
+    padding: 3.8rem 1.2rem;
+  }
+}
+
+.section-number {
+  font-family: $font-royal;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: $gold-dark;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.section-title {
+  font-family: $font-display-serif;
+  font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+  text-align: center;
+  color: $text-headline;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+.section-subtitle {
+  font-family: $font-sans;
+  font-size: 0.95rem;
+  text-align: center;
+  color: $text-secondary;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2.8rem;
+}
+
+// Accessibility outlines
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid $gold-base;
+  outline-offset: 3px;
+}
+
+img, iframe {
+  max-width: 100%;
+}

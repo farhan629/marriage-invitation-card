@@ -1,0 +1,93 @@
+<section id="couple" class="couple-section" role="region" aria-label="The Bride and Groom">
+  <div class="section-wrapper">
+    
+    <!-- Section Identifier -->
+    <span class="section-number animate-fade-up">{{ content().couple.sectionNum }}</span>
+    <h2 class="section-title animate-fade-up delay-100">{{ content().couple.title }}</h2>
+    <p class="section-subtitle animate-fade-up delay-200">{{ content().couple.subtitle }}</p>
+
+    <!-- Couple Presentation Grid -->
+    <div class="couple-grid">
+      
+      <!-- Groom Card -->
+      <div class="profile-card groom-card animate-fade-up delay-300">
+        <div class="card-inner">
+          
+          <!-- Ornate Medallion Avatar -->
+          <div class="avatar-medallion">
+            <div class="avatar-ring">
+              <span class="avatar-letter font-royal">M</span>
+            </div>
+            <span class="role-badge font-royal">{{ content().couple.groom.role }}</span>
+          </div>
+
+          <h3 class="profile-name font-display-serif">{{ content().couple.groom.fullName }}</h3>
+          
+          <div class="qualification-badge font-royal">
+            <span class="degree">{{ content().couple.groom.degree }}</span>
+          </div>
+
+          <div class="profession-block">
+            <p class="role-title">{{ content().couple.groom.profession }}</p>
+            <p class="company-name">{{ content().couple.groom.company }}</p>
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <div class="lineage-block">
+            <span class="lineage-label">{{ content().couple.groom.parentsPrefix }}</span>
+            <p class="parents-name font-display-serif">{{ content().couple.groom.parents }}</p>
+            <p class="residence-city font-royal">{{ content().couple.groom.residence }}</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Center Ornate Monogram Knot -->
+      <div class="center-connector animate-fade-up delay-400" aria-hidden="true">
+        <div class="connector-line"></div>
+        <div class="connector-monogram">
+          <span class="knot-icon">A <span class="knot-heart">♥</span> S</span>
+          <span class="knot-sub">NIKAH</span>
+        </div>
+        <div class="connector-line"></div>
+      </div>
+
+      <!-- Bride Card -->
+      <div class="profile-card bride-card animate-fade-up delay-500">
+        <div class="card-inner">
+          
+          <!-- Ornate Medallion Avatar -->
+          <div class="avatar-medallion">
+            <div class="avatar-ring">
+              <span class="avatar-letter font-royal">S</span>
+            </div>
+            <span class="role-badge font-royal">{{ content().couple.bride.role }}</span>
+          </div>
+
+          <h3 class="profile-name font-display-serif">{{ content().couple.bride.fullName }}</h3>
+          
+          <div class="qualification-badge font-royal">
+            <span class="degree">{{ content().couple.bride.degree }}</span>
+          </div>
+
+          <div class="profession-block">
+            <p class="role-title">{{ content().couple.bride.profession }}</p>
+            <p class="company-name">{{ content().couple.bride.company }}</p>
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <div class="lineage-block">
+            <span class="lineage-label">{{ content().couple.bride.parentsPrefix }}</span>
+            <p class="parents-name font-display-serif">{{ content().couple.bride.parents }}</p>
+            <p class="residence-city font-royal">{{ content().couple.bride.residence }}</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

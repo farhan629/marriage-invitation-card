@@ -1,0 +1,142 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.countdown-section {
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(7, 35, 30, 0.04) 0%, transparent 70%),
+    $ivory-base;
+}
+
+.countdown-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  max-width: 860px;
+  margin: 0 auto;
+
+  @include mobile {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem 1rem;
+    max-width: 360px;
+  }
+}
+
+.timer-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.timer-frame {
+  width: 115px;
+  height: 125px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(197, 155, 39, 0.5);
+  border-radius: 22px;
+  box-shadow: 
+    0 14px 30px rgba(7, 35, 30, 0.08),
+    0 0 16px rgba(212, 175, 55, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.35s ease;
+
+  .frame-sub-border {
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(197, 155, 39, 0.25);
+    border-radius: 17px;
+    pointer-events: none;
+  }
+
+  &.highlight-frame {
+    border-color: #D4AF37;
+    background: linear-gradient(160deg, #FFFFFF 0%, #FAF5EA 100%);
+    box-shadow: 0 16px 36px rgba(212, 175, 55, 0.3);
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: $gold-base;
+    box-shadow: 0 18px 40px rgba(7, 35, 30, 0.12);
+  }
+
+  @include mobile {
+    width: 100%;
+    height: 100px;
+  }
+}
+
+.timer-value {
+  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  color: $emerald-deep;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.timer-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: $gold-dark;
+  text-transform: uppercase;
+}
+
+.timer-separator {
+  color: #D4AF37;
+  font-size: 0.9rem;
+  margin-top: -2.2rem;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.completed-banner {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 3.2rem 2.2rem;
+  background: linear-gradient(155deg, #07231E 0%, #0B332B 60%, #041411 100%);
+  border: 1.5px solid #D4AF37;
+  border-radius: 22px;
+  text-align: center;
+  color: #FFF6DF;
+  box-shadow: 0 18px 45px rgba(4, 20, 17, 0.4);
+
+  .completed-icon {
+    font-size: 1.6rem;
+    color: #D4AF37;
+    margin-bottom: 0.8rem;
+  }
+
+  .completed-title {
+    font-size: clamp(1.5rem, 4.2vw, 2.2rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 0.6rem;
+  }
+
+  .completed-sub {
+    font-size: 1rem;
+    color: #F3E5C2;
+    line-height: 1.6;
+  }
+}
+
+.countdown-footnote {
+  text-align: center;
+  margin-top: 2.8rem;
+
+  .footnote-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: $text-secondary;
+  }
+}

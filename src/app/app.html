@@ -1,0 +1,43 @@
+<!-- Opening Envelope Experience -->
+<app-opening (opened)="onInvitationOpened()"></app-opening>
+
+<!-- Global Toast Notification Center -->
+<app-toast></app-toast>
+
+<!-- Top Fixed Glassmorphism Navbar -->
+<app-navbar></app-navbar>
+
+<main class="wedding-main-content" [class.content-revealed]="hasOpened()">
+  <!-- 01: Hero Section -->
+  <app-hero></app-hero>
+
+  <!-- 02: Formal Invitation Message from Parents -->
+  <app-invitation-message></app-invitation-message>
+
+  <!-- 03: The Couple Profile Cards -->
+  <app-couple></app-couple>
+
+  <!-- 04: Nikah Details & Timings -->
+  <app-event-details></app-event-details>
+
+  <!-- 05: Live Countdown to Nikah -->
+  <app-countdown></app-countdown>
+
+  <!-- 06: Venue & Responsive Google Map -->
+  <app-venue></app-venue>
+
+  <!-- 07: Traditional Tamil Wedding Invitation Card -->
+  <app-tamil-invitation></app-tamil-invitation>
+
+  <!-- 08: Prophetic Dua for the Couple -->
+  <app-dua></app-dua>
+
+  <!-- 09: Family Best Compliments & Blessings -->
+  <app-family-blessings></app-family-blessings>
+</main>
+
+<!-- 10: Footer -->
+<app-footer></app-footer>
+
+<!-- Mobile Floating Thumb Action Bar -->
+<app-bottom-bar></app-bottom-bar>

@@ -1,0 +1,130 @@
+@use 'variables' as *;
+
+// Responsive breakpoints
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-desktop}) {
+    @content;
+  }
+}
+
+// Gold Text Foil
+@mixin gold-text {
+  background: $gold-gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+@mixin gold-text-bright {
+  background: $gold-gradient-shine;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+// Luxury White & Gold Stationery Card
+@mixin luxury-card {
+  background: $ivory-pure;
+  border: 1.5px solid $gold-border;
+  box-shadow: $shadow-stationery;
+  border-radius: $radius-lg;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(197, 155, 39, 0.22);
+    border-radius: calc(#{$radius-lg} - 6px);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $gold-border-bright;
+    box-shadow: $shadow-stationery-hover;
+  }
+}
+
+// Royal Emerald Velvet Card
+@mixin emerald-card {
+  background: $emerald-gradient-card;
+  color: $text-on-dark-primary;
+  border: 1.5px solid $gold-border-bright;
+  box-shadow: $shadow-emerald-card;
+  border-radius: $radius-lg;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(242, 222, 156, 0.25);
+    border-radius: calc(#{$radius-lg} - 6px);
+    pointer-events: none;
+  }
+}
+
+// Royal Luxury Button
+@mixin luxury-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 2.2rem;
+  background: linear-gradient(135deg, #07231E 0%, #114B3E 100%);
+  color: #FFF6DF;
+  border: 1.5px solid #D4AF37;
+  border-radius: 40px;
+  font-family: $font-royal;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(7, 35, 30, 0.25), 0 0 12px rgba(212, 175, 55, 0.25);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 243, 209, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.75s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #0B332B 0%, #1A6353 100%);
+    box-shadow: 0 10px 28px rgba(7, 35, 30, 0.35), 0 0 20px rgba(212, 175, 55, 0.45);
+    color: #FFFFFF;
+
+    &::after {
+      left: 140%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

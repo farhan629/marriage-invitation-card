@@ -1,0 +1,20 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  position: relative;
+  background-color: $ivory-base;
+}
+
+.wedding-main-content {
+  position: relative;
+  width: 100%;
+  opacity: 0.95;
+  transition: opacity 0.8s ease;
+
+  &.content-revealed {
+    opacity: 1;
+  }
+}

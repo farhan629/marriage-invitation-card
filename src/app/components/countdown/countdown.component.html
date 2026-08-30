@@ -1,0 +1,77 @@
+<section id="countdown" class="countdown-section" role="region" aria-label="Live Wedding Countdown">
+  <div class="section-wrapper">
+    
+    <!-- Section Identifier -->
+    <span class="section-number animate-fade-up">{{ content().countdown.sectionNum }}</span>
+    <h2 class="section-title animate-fade-up delay-100">{{ content().countdown.title }}</h2>
+    <p class="section-subtitle animate-fade-up delay-200">{{ content().countdown.subtitle }}</p>
+
+    <!-- When Countdown is Ongoing -->
+    @if (!timer().isCompleted) {
+      <div class="countdown-container animate-fade-up delay-300">
+        
+        <!-- Days Block -->
+        <div class="timer-unit">
+          <div class="timer-frame">
+            <span class="timer-value font-display-serif">{{ timer().days }}</span>
+            <div class="frame-sub-border"></div>
+          </div>
+          <span class="timer-label font-royal">{{ content().countdown.days }}</span>
+        </div>
+
+        <div class="timer-separator" aria-hidden="true">
+          <span class="separator-dot">✦</span>
+        </div>
+
+        <!-- Hours Block -->
+        <div class="timer-unit">
+          <div class="timer-frame">
+            <span class="timer-value font-display-serif">{{ timer().hours }}</span>
+            <div class="frame-sub-border"></div>
+          </div>
+          <span class="timer-label font-royal">{{ content().countdown.hours }}</span>
+        </div>
+
+        <div class="timer-separator" aria-hidden="true">
+          <span class="separator-dot">✦</span>
+        </div>
+
+        <!-- Minutes Block -->
+        <div class="timer-unit">
+          <div class="timer-frame">
+            <span class="timer-value font-display-serif">{{ timer().minutes }}</span>
+            <div class="frame-sub-border"></div>
+          </div>
+          <span class="timer-label font-royal">{{ content().countdown.minutes }}</span>
+        </div>
+
+        <div class="timer-separator" aria-hidden="true">
+          <span class="separator-dot">✦</span>
+        </div>
+
+        <!-- Seconds Block -->
+        <div class="timer-unit">
+          <div class="timer-frame highlight-frame">
+            <span class="timer-value font-display-serif">{{ timer().seconds }}</span>
+            <div class="frame-sub-border"></div>
+          </div>
+          <span class="timer-label font-royal">{{ content().countdown.seconds }}</span>
+        </div>
+
+      </div>
+    } @else {
+      <!-- When Event is in Progress / Completed -->
+      <div class="completed-banner animate-fade-up delay-300">
+        <div class="completed-icon">❖</div>
+        <h3 class="completed-title font-display-serif">{{ content().countdown.completedMessage }}</h3>
+        <p class="completed-sub">{{ content().countdown.completedSub }}</p>
+      </div>
+    }
+
+    <!-- Islamic Blessing Note -->
+    <div class="countdown-footnote animate-fade-up delay-400">
+      <p class="footnote-text font-royal">29 • 11 • 2026  |  10:30 AM IST</p>
+    </div>
+
+  </div>
+</section>

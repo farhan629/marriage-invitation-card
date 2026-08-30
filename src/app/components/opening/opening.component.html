@@ -1,0 +1,77 @@
+@if (!isDisposed) {
+  <div class="opening-overlay" [class.opening-active]="isOpening" role="dialog" aria-modal="true" aria-label="Royal Wedding Invitation Opening">
+    <!-- Left & Right Gatefold Curtains -->
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+
+    <!-- Center Luxury Invitation Card -->
+    <div class="opening-card-container">
+      <div class="opening-card">
+        
+        <!-- Top Ornamental Arch & Crescent Detail -->
+        <div class="card-ornament-top">
+          <svg class="ornament-svg" width="150" height="38" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 20 Q 40 5, 80 5 Q 120 5, 150 20" stroke="currentColor" stroke-width="1.4" fill="none" />
+            <circle cx="80" cy="5" r="3" fill="currentColor" />
+            <path d="M74 15 C74 12, 86 12, 86 15 C86 21, 74 21, 74 15" stroke="currentColor" stroke-width="1" />
+            <circle cx="40" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="120" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- Bismillah Calligraphy in Arabic & English -->
+        <div class="bismillah-block">
+          <p class="bismillah-arabic font-arabic">{{ content().opening.bismillah }}</p>
+          <p class="bismillah-en">{{ content().opening.bismillahEn }}</p>
+        </div>
+
+        <div class="gold-line-separator">
+          <span class="diamond-icon">❖</span>
+        </div>
+
+        <!-- Wax Seal Medallion with Initials A ♥ S -->
+        <div class="wax-seal">
+          <div class="seal-inner">
+            <span class="seal-monogram">A <span class="heart-symbol">♥</span> S</span>
+            <span class="seal-sub">NIKAH</span>
+          </div>
+        </div>
+
+        <!-- Invitation Header & Couple Names -->
+        <div class="invitation-intro">
+          <span class="invitation-badge font-royal">{{ content().opening.nikahInvitation }}</span>
+          <h1 class="couple-names">
+            <span class="groom-name">{{ content().opening.groomShort }}</span>
+            <span class="ampersand">&</span>
+            <span class="bride-name">{{ content().opening.brideShort }}</span>
+          </h1>
+          <p class="date-location font-royal">{{ content().opening.dateBadge }}</p>
+        </div>
+
+        <!-- Open Invitation Action Button -->
+        <div class="action-wrap">
+          <button 
+            type="button"
+            class="open-btn"
+            (click)="openInvitation()"
+            [attr.aria-label]="content().opening.openButton">
+            <span class="btn-text font-royal">{{ content().opening.openButton }}</span>
+            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 12h16M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="hint-text">{{ content().opening.hint }}</p>
+        </div>
+
+        <!-- Bottom Delicate Border -->
+        <div class="card-ornament-bottom">
+          <svg class="ornament-svg" width="150" height="28" viewBox="0 0 160 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 10 Q 40 25, 80 25 Q 120 25, 150 10" stroke="currentColor" stroke-width="1.4" fill="none" />
+            <circle cx="80" cy="25" r="3" fill="currentColor" />
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

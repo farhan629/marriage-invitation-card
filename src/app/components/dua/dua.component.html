@@ -1,0 +1,55 @@
+<section id="dua" class="dua-section" role="region" aria-label="Dua for the Couple">
+  <div class="section-wrapper">
+    
+    <!-- Section Identifier -->
+    <span class="section-number animate-fade-up">{{ content().dua.sectionNum }}</span>
+    <h2 class="section-title animate-fade-up delay-100">{{ content().dua.title }}</h2>
+
+    <!-- Royal Emerald Velvet Dua Card -->
+    <div class="dua-card animate-fade-up delay-200">
+      
+      <!-- Top Decorative Arch -->
+      <div class="dua-arch-top">
+        <svg class="arch-svg" width="180" height="42" viewBox="0 0 200 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 35 Q 100 5, 190 35" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="100" cy="12" r="3.5" fill="currentColor" />
+          <polygon points="100,2 103,9 100,7 97,9" fill="currentColor" />
+        </svg>
+      </div>
+
+      <div class="dua-content">
+        <!-- Main Arabic Prophetic Calligraphy -->
+        <p class="arabic-dua-text font-arabic">{{ content().dua.arabicDua }}</p>
+
+        <!-- Transliteration -->
+        <p class="dua-transliteration font-display-serif">{{ content().dua.arabicTransliteration }}</p>
+
+        <div class="dua-divider">
+          <span class="line"></span>
+          <span class="icon">❖</span>
+          <span class="line"></span>
+        </div>
+
+        <!-- Translation Meaning in EN / TA -->
+        <p class="dua-translation font-display-serif">{{ content().dua.translation }}</p>
+
+        <!-- Ameen Badge -->
+        <div class="ameen-badge font-royal">
+          <span class="star">✦</span>
+          <span>{{ content().dua.ameen }}</span>
+          <span class="star">✦</span>
+        </div>
+      </div>
+
+      <!-- Bottom Arch Detail -->
+      <div class="dua-arch-bottom">
+        <svg class="arch-svg" width="180" height="24" viewBox="0 0 200 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 5 Q 100 20, 190 5" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="100" cy="15" r="2.5" fill="currentColor" />
+        </svg>
+      </div>
+
+    </div>
+
+  </div>
+</section>

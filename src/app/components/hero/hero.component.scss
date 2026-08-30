@@ -1,0 +1,398 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.hero-section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6.5rem 1.5rem 4rem;
+  background: 
+    radial-gradient(circle at 50% 20%, rgba(17, 75, 62, 0.4) 0%, transparent 60%),
+    radial-gradient(circle at 10% 90%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+    linear-gradient(180deg, #051A16 0%, #07231E 40%, #092B25 100%);
+  color: #FFFDF8;
+  overflow: hidden;
+
+  @include mobile {
+    padding: 5.5rem 1rem 3rem;
+  }
+}
+
+// Royal Islamic Geometric Lattice
+.islamic-geo-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: 
+    radial-gradient(#D4AF37 1px, transparent 1px), 
+    radial-gradient(#F2DE9C 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  pointer-events: none;
+}
+
+.radial-ambient-glow {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(7, 35, 30, 0) 70%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+// Ambient Floating Gold Embers
+.particles-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF3D1 0%, rgba(212, 175, 55, 0.3) 70%, transparent 100%);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+    animation: floatParticle 12s infinite ease-in-out;
+
+    &.p-1 { width: 6px; height: 6px; top: 18%; left: 12%; animation-duration: 14s; }
+    &.p-2 { width: 4px; height: 4px; top: 38%; right: 10%; animation-duration: 18s; animation-delay: 2s; }
+    &.p-3 { width: 8px; height: 8px; top: 70%; left: 18%; animation-duration: 16s; animation-delay: 4s; }
+    &.p-4 { width: 5px; height: 5px; top: 55%; right: 20%; animation-duration: 20s; animation-delay: 1s; }
+    &.p-5 { width: 3px; height: 3px; top: 15%; right: 30%; animation-duration: 15s; animation-delay: 3s; }
+    &.p-6 { width: 7px; height: 7px; top: 82%; right: 8%; animation-duration: 22s; animation-delay: 5s; }
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-40px) translateX(15px);
+    opacity: 0.9;
+  }
+}
+
+.hero-inner {
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Royal Velvet Centerpiece Card
+.hero-royal-card {
+  width: 100%;
+  margin: 0 auto;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+    linear-gradient(165deg, rgba(11, 51, 43, 0.95) 0%, rgba(7, 35, 30, 0.98) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-radius: 28px;
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(212, 175, 55, 0.25),
+    inset 0 0 40px rgba(212, 175, 55, 0.1);
+  padding: 3.8rem 2.8rem 2.8rem;
+  text-align: center;
+  position: relative;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  // Inner gold hairline border
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(242, 222, 156, 0.3);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  @include mobile {
+    padding: 2.5rem 1.4rem 2rem;
+  }
+}
+
+.section-number {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: #D4AF37;
+  text-transform: uppercase;
+  margin: 0 auto 0.8rem;
+  display: block;
+  text-align: center;
+}
+
+.hero-arch-ornament {
+  color: #D4AF37;
+  margin: 0 auto 1.2rem;
+  opacity: 0.95;
+  display: flex;
+  justify-content: center;
+
+  .arch-svg {
+    width: 170px;
+    height: auto;
+  }
+}
+
+.bismillah-container {
+  margin: 0 auto 1.6rem;
+  text-align: center;
+  width: 100%;
+
+  .bismillah-arabic {
+    font-size: clamp(1.8rem, 5.5vw, 2.9rem);
+    color: #FFFDF8;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+
+  .bismillah-blessing {
+    font-size: clamp(0.78rem, 2.2vw, 0.92rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #E8CF82;
+    font-weight: 500;
+    max-width: 90%;
+    margin: 0 auto;
+    text-align: center;
+  }
+}
+
+.monogram-badge {
+  margin: 0.8rem auto 1.6rem;
+  display: flex;
+  justify-content: center;
+
+  .badge-ring {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid #D4AF37;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #051A16 0%, #0B332B 100%);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 16px rgba(212, 175, 55, 0.4);
+
+    .badge-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #FFF6DF;
+
+      .heart-accent {
+        color: #D4AF37;
+        font-size: 0.9rem;
+      }
+    }
+
+    .badge-sub {
+      font-size: 0.5rem;
+      letter-spacing: 0.25em;
+      color: #D4AF37;
+      margin-top: 1px;
+    }
+  }
+}
+
+.couple-title-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0.8rem auto 2.2rem;
+  text-align: center;
+
+  .name-frame {
+    position: relative;
+    padding: 2rem 2rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.5);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    &::before,
+    &::after {
+      content: '❖';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #D4AF37;
+      font-size: 0.85rem;
+      background: #07231E;
+      padding: 0 0.6rem;
+    }
+
+    &::before {
+      top: -10px;
+    }
+
+    &::after {
+      bottom: -10px;
+    }
+
+    @include mobile {
+      padding: 1.4rem 0.5rem;
+    }
+  }
+
+  .groom-name,
+  .bride-name {
+    font-family: $font-display-serif;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+    line-height: 1.15;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 100%;
+  }
+
+  .name-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 0.8rem 0;
+
+    .line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    }
+
+    .symbol {
+      font-size: 2.2rem;
+      font-style: italic;
+      color: #D4AF37;
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    }
+  }
+}
+
+.hero-details-wrap {
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  .ceremony-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0.5rem 1.6rem;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: #FFF6DF;
+    margin-bottom: 1.2rem;
+
+    .pill-dot {
+      color: #D4AF37;
+      font-size: 0.75rem;
+    }
+  }
+
+  .hero-date {
+    font-size: clamp(1.4rem, 3.8vw, 2.1rem);
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+    text-align: center;
+  }
+
+  .hero-venue {
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #E8CF82;
+    font-weight: 500;
+    text-align: center;
+  }
+}
+
+.scroll-prompt {
+  margin: 1.5rem auto 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .scroll-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    color: #D4AF37;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #FFFFFF;
+      transform: translateY(2px);
+    }
+  }
+
+  .scroll-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .scroll-mouse {
+    width: 22px;
+    height: 32px;
+    color: #D4AF37;
+    margin: 0 auto;
+
+    .scroll-wheel {
+      animation: mouseWheel 2s infinite cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+}
+
+@keyframes mouseWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}

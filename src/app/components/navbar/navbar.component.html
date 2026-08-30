@@ -1,0 +1,104 @@
+<nav class="navbar" [class.scrolled]="isScrolled()" role="navigation" aria-label="Main Navigation">
+  <div class="nav-container">
+    
+    <!-- Brand Logo / Monogram -->
+    <a href="#hero" (click)="scrollTo('hero'); $event.preventDefault();" class="brand-monogram">
+      <span class="brand-initials font-royal">A <span class="brand-heart">♥</span> S</span>
+      <span class="brand-sub font-royal">NIKAH</span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="nav-links">
+      <li><a href="#hero" (click)="scrollTo('hero'); $event.preventDefault();">{{ content().nav.home }}</a></li>
+      <li><a href="#invitation" (click)="scrollTo('invitation'); $event.preventDefault();">{{ content().nav.invitation }}</a></li>
+      <li><a href="#couple" (click)="scrollTo('couple'); $event.preventDefault();">{{ content().nav.couple }}</a></li>
+      <li><a href="#nikkah" (click)="scrollTo('nikkah'); $event.preventDefault();">{{ content().nav.nikkah }}</a></li>
+      <li><a href="#countdown" (click)="scrollTo('countdown'); $event.preventDefault();">{{ content().nav.countdown }}</a></li>
+      <li><a href="#venue" (click)="scrollTo('venue'); $event.preventDefault();">{{ content().nav.venue }}</a></li>
+      <li><a href="#tamil-card" (click)="scrollTo('tamil-card'); $event.preventDefault();" class="nav-highlight font-tamil">{{ content().nav.tamilCard }}</a></li>
+      <li><a href="#dua" (click)="scrollTo('dua'); $event.preventDefault();">{{ content().nav.dua }}</a></li>
+    </ul>
+
+    <!-- Controls: Language Toggle + Ambient Music + Mobile Menu -->
+    <div class="nav-controls">
+      
+      <!-- Audio Toggle Button -->
+      <button 
+        type="button" 
+        class="ctrl-btn audio-btn" 
+        [class.playing]="isMusicPlaying()"
+        (click)="toggleAudio()"
+        [attr.aria-label]="isMusicPlaying() ? 'Pause Ambient Music' : 'Play Ambient Music'"
+        [title]="isMusicPlaying() ? 'Pause Music' : 'Play Music'">
+        <span class="audio-icon">♫</span>
+        <div class="equalizer" *ngIf="isMusicPlaying()">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </div>
+      </button>
+
+      <!-- Language Switcher Pill -->
+      <button 
+        type="button" 
+        class="ctrl-btn lang-btn" 
+        (click)="toggleLanguage()"
+        aria-label="Switch Language (English / தமிழ்)"
+        title="Switch Language">
+        <span class="lang-text font-tamil" *ngIf="!isTamil()">தமிழ்</span>
+        <span class="lang-text font-royal" *ngIf="isTamil()">English</span>
+      </button>
+
+      <!-- Share Button on Desktop -->
+      <button 
+        type="button" 
+        class="ctrl-btn share-btn" 
+        (click)="share()"
+        aria-label="Share Wedding Invitation"
+        title="Share Invitation">
+        <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button 
+        type="button" 
+        class="hamburger-btn" 
+        [class.active]="isMobileMenuOpen()"
+        (click)="toggleMobileMenu()"
+        aria-label="Toggle Navigation Menu">
+        <span class="line line-1"></span>
+        <span class="line line-2"></span>
+        <span class="line line-3"></span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <div class="mobile-drawer" [class.open]="isMobileMenuOpen()">
+    <div class="drawer-inner">
+      <ul class="mobile-nav-links">
+        <li><a href="#hero" (click)="scrollTo('hero'); $event.preventDefault();">{{ content().nav.home }}</a></li>
+        <li><a href="#invitation" (click)="scrollTo('invitation'); $event.preventDefault();">{{ content().nav.invitation }}</a></li>
+        <li><a href="#couple" (click)="scrollTo('couple'); $event.preventDefault();">{{ content().nav.couple }}</a></li>
+        <li><a href="#nikkah" (click)="scrollTo('nikkah'); $event.preventDefault();">{{ content().nav.nikkah }}</a></li>
+        <li><a href="#countdown" (click)="scrollTo('countdown'); $event.preventDefault();">{{ content().nav.countdown }}</a></li>
+        <li><a href="#venue" (click)="scrollTo('venue'); $event.preventDefault();">{{ content().nav.venue }}</a></li>
+        <li><a href="#tamil-card" (click)="scrollTo('tamil-card'); $event.preventDefault();" class="nav-highlight">{{ content().nav.tamilCard }}</a></li>
+        <li><a href="#dua" (click)="scrollTo('dua'); $event.preventDefault();">{{ content().nav.dua }}</a></li>
+      </ul>
+
+      <div class="drawer-footer">
+        <button type="button" class="drawer-lang-btn font-tamil" (click)="toggleLanguage()">
+          {{ isTamil() ? 'Switch to English' : 'தமிழில் வாசிக்க' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

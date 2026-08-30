@@ -1,0 +1,129 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.venue-section {
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+    $ivory-base;
+}
+
+.venue-main-card {
+  @include luxury-card;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3.5rem 3rem;
+  background: #FFFFFF;
+
+  @include mobile {
+    padding: 2rem 1.2rem;
+  }
+}
+
+.venue-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+
+  .venue-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: $gold-dark;
+    margin-bottom: 0.8rem;
+
+    .dot {
+      color: $gold-rich;
+      font-size: 0.7rem;
+    }
+  }
+
+  .hall-name {
+    font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+    font-weight: 700;
+    color: $emerald-deep;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.6rem;
+  }
+
+  .address-box {
+    .address-line {
+      font-size: 1rem;
+      color: $text-body;
+      line-height: 1.6;
+    }
+
+    .landmark-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: $gold-dark;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+.map-frame-wrapper {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(197, 155, 39, 0.5);
+  box-shadow: 0 12px 35px rgba(7, 35, 30, 0.12);
+  margin-bottom: 2.5rem;
+
+  @include tablet {
+    height: 350px;
+  }
+
+  @include mobile {
+    height: 300px;
+  }
+
+  .map-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+}
+
+.venue-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.map-btn {
+  @include luxury-btn;
+  font-size: 0.85rem;
+  padding: 0.9rem 1.8rem;
+
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &.direct-maps-btn {
+    background: linear-gradient(135deg, #07231E 0%, #114B3E 100%);
+    color: #FFF6DF;
+    border-color: #D4AF37;
+  }
+
+  &.copy-addr-btn {
+    background: #FFFFFF;
+    color: $emerald-deep;
+    border-color: rgba(197, 155, 39, 0.6);
+
+    &:hover {
+      background: linear-gradient(135deg, #07231E 0%, #0B332B 100%);
+      color: #FFF6DF;
+      border-color: #D4AF37;
+    }
+  }
+}

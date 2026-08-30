@@ -1,0 +1,73 @@
+<section id="invitation" class="invitation-section" role="region" aria-label="Invitation Card">
+  <div class="section-wrapper">
+    
+    <!-- Section Indicator -->
+    <span class="section-number animate-fade-up">{{ content().invitationMessage.sectionNum }}</span>
+    <h2 class="section-title animate-fade-up delay-100">{{ content().invitationMessage.title }}</h2>
+    <p class="section-subtitle animate-fade-up delay-200">{{ content().invitationMessage.subtitle }}</p>
+
+    <!-- Luxury Printed Card Container -->
+    <div class="invitation-card-wrap animate-fade-up delay-300">
+      
+      <!-- Top Decorative Arch Header -->
+      <div class="card-arch-top">
+        <svg class="arch-filigree-svg" width="240" height="65" viewBox="0 0 300 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 70 Q 150 5, 280 70" stroke="currentColor" stroke-width="1.6" />
+          <path d="M40 70 Q 150 20, 260 70" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" />
+          <circle cx="150" cy="20" r="4" fill="currentColor" />
+          <polygon points="150,8 153,16 150,13 147,16" fill="currentColor" />
+          <circle cx="100" cy="38" r="2" fill="currentColor" />
+          <circle cx="200" cy="38" r="2" fill="currentColor" />
+        </svg>
+      </div>
+
+      <div class="card-body">
+        
+        <!-- Arabic Invocation -->
+        <p class="arabic-bismillah font-arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="bismillah-translation font-display-serif">{{ content().invitationMessage.bismillahTrans }}</p>
+
+        <div class="card-divider">
+          <span class="divider-line"></span>
+          <span class="divider-icon">❖</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <!-- Islamic Greeting -->
+        <div class="greeting-block">
+          <p class="greeting-arabic font-display-serif">{{ content().invitationMessage.greetingArabic }}</p>
+          <p class="greeting-sub">{{ content().invitationMessage.greetingMeaning }}</p>
+        </div>
+
+        <!-- Parents & Hosts Invitation Text -->
+        <div class="hosts-block">
+          <p class="hosts-names font-display-serif">{{ content().invitationMessage.hosts }}</p>
+          <p class="cordial-invite">{{ content().invitationMessage.cordiallyInvite }}</p>
+        </div>
+
+        <!-- Groom & Bride Highlight Banner -->
+        <div class="honored-couple">
+          <div class="couple-highlight-frame">
+            <h3 class="honored-groom font-display-serif">{{ content().invitationMessage.groomTitle }}</h3>
+            <span class="union-with font-display-serif">&</span>
+            <h3 class="honored-bride font-display-serif">{{ content().invitationMessage.brideTitle }}</h3>
+          </div>
+        </div>
+
+        <!-- Closing Warm Blessing -->
+        <p class="closing-warmth font-display-serif">{{ content().invitationMessage.closingBlessing }}</p>
+
+      </div>
+
+      <!-- Bottom Ornamental Divider -->
+      <div class="card-arch-bottom">
+        <svg class="arch-filigree-svg" width="240" height="32" viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 10 Q 150 35, 280 10" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="150" cy="30" r="3" fill="currentColor" />
+        </svg>
+      </div>
+
+    </div>
+
+  </div>
+</section>

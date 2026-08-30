@@ -1,0 +1,82 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+.family-section {
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 60%),
+    $ivory-base;
+}
+
+.family-card {
+  @include luxury-card;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3.5rem 2.8rem;
+  text-align: center;
+  background: #FFFFFF;
+
+  @include mobile {
+    padding: 2.2rem 1.4rem;
+  }
+}
+
+.family-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(7, 35, 30, 0.05);
+  border: 1.5px solid rgba(197, 155, 39, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $emerald-deep;
+  margin: 0 auto 1.4rem;
+
+  .icon-svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.lead-host {
+  font-size: clamp(1.5rem, 3.8vw, 2rem);
+  font-weight: 700;
+  color: $emerald-deep;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.8rem;
+}
+
+.compliments-text {
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  color: $gold-dark;
+  font-weight: 600;
+  margin-bottom: 1.4rem;
+}
+
+.family-card-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 1.8rem auto;
+
+  .line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $gold-rich, transparent);
+  }
+
+  .symbol {
+    color: $gold-rich;
+    font-size: 0.8rem;
+  }
+}
+
+.members-note {
+  font-size: 1rem;
+  color: $text-secondary;
+  line-height: 1.65;
+  max-width: 600px;
+  margin: 0 auto;
+}
