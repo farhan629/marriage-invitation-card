@@ -1,5 +1,5 @@
-@use 'styles/variables' as *;
-@use 'styles/mixins' as *;
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
 
 .site-footer {
   background: linear-gradient(180deg, #051A16 0%, #07231E 50%, #03100D 100%);
