@@ -16,19 +16,19 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  padding: 0.8rem 1.4rem;
-  background: linear-gradient(135deg, $emerald-dark 0%, #123C31 100%);
-  border: 1px solid $gold-base;
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, #07231E 0%, #0B332B 100%);
+  border: 1.5px solid #D4AF37;
   border-radius: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(199, 164, 93, 0.3);
-  color: $gold-pale;
-  font-size: 0.85rem;
-  font-weight: 500;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 15px rgba(212, 175, 55, 0.3);
+  color: #FFF6DF;
+  font-size: 0.88rem;
+  font-weight: 600;
   max-width: 90vw;
 
   .toast-icon {
-    font-size: 1rem;
-    color: $gold-light;
+    font-size: 1.05rem;
+    color: #D4AF37;
   }
 
   .toast-message {
@@ -39,12 +39,12 @@
   .toast-close {
     background: none;
     border: none;
-    color: $gold-light;
+    color: #E8CF82;
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     padding: 0.2rem;
     margin-left: 0.4rem;
-    opacity: 0.8;
+    opacity: 0.85;
     transition: opacity 0.2s ease;
 
     &:hover {
