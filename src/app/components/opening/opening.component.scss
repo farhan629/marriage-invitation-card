@@ -9,85 +9,117 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-color: rgba(4, 20, 17, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s;
+  background-color: rgba(3, 15, 12, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.9s;
 
-  &.opening-active {
+  &.opened-fully {
     opacity: 0;
     pointer-events: none;
-
-    .curtain-left {
-      transform: translateX(-100%);
-    }
-
-    .curtain-right {
-      transform: translateX(100%);
-    }
-
-    .opening-card {
-      transform: scale(0.9) translateY(-30px);
-      opacity: 0;
-    }
+    visibility: hidden;
   }
 }
 
-// Royal Emerald Velvet Gatefold Curtains
-.curtain {
+.ambient-backdrop {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  z-index: 1;
+  inset: 0;
   background: 
-    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.12) 0%, transparent 70%),
-    linear-gradient(180deg, #041411 0%, #07231E 50%, #041411 100%);
-  transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
-  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.7);
+    radial-gradient(circle at 50% 45%, rgba(17, 75, 62, 0.35) 0%, transparent 65%),
+    radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    #041411;
+  pointer-events: none;
+}
 
-  &-left {
-    left: 0;
-    border-right: 1.5px solid rgba(212, 175, 55, 0.5);
-  }
+// Floating Golden Dust Sparks
+.floating-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
 
-  &-right {
-    right: 0;
-    border-left: 1.5px solid rgba(212, 175, 55, 0.5);
+  .spark {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF3D1 0%, rgba(212, 175, 55, 0.4) 70%, transparent 100%);
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.8);
+    animation: floatSparks 10s infinite ease-in-out;
+
+    &.s-1 { width: 6px; height: 6px; top: 20%; left: 15%; animation-duration: 12s; }
+    &.s-2 { width: 4px; height: 4px; top: 45%; right: 15%; animation-duration: 16s; animation-delay: 2s; }
+    &.s-3 { width: 7px; height: 7px; top: 75%; left: 20%; animation-duration: 14s; animation-delay: 4s; }
+    &.s-4 { width: 5px; height: 5px; top: 60%; right: 25%; animation-duration: 18s; animation-delay: 1s; }
+    &.s-5 { width: 3px; height: 3px; top: 15%; right: 35%; animation-duration: 13s; animation-delay: 3s; }
+    &.s-6 { width: 6px; height: 6px; top: 80%; right: 12%; animation-duration: 20s; animation-delay: 5s; }
   }
 }
 
-.opening-card-container {
+@keyframes floatSparks {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-35px) translateX(12px);
+    opacity: 0.95;
+  }
+}
+
+// 3D Perspective Viewport
+.card-3d-viewport {
   position: relative;
   z-index: 10;
-  width: 90%;
-  max-width: 560px;
-  padding: 1rem;
+  width: 92%;
+  max-width: 580px;
+  perspective: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.opening-card {
-  background: 
-    radial-gradient(circle at 50% 0%, rgba(248, 240, 218, 0.7) 0%, transparent 60%),
-    linear-gradient(160deg, #FFFFFF 0%, #FDFBF7 60%, #F6EFE2 100%);
-  border: 2px solid rgba(212, 175, 55, 0.75);
+.card-3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.4s ease;
   border-radius: 24px;
   box-shadow: 
-    0 30px 70px rgba(0, 0, 0, 0.5),
-    0 0 40px rgba(212, 175, 55, 0.3),
-    inset 0 0 40px rgba(242, 222, 156, 0.4);
-  padding: 3.2rem 2.4rem;
-  text-align: center;
-  position: relative;
-  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: sealPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    0 0 45px rgba(212, 175, 55, 0.25);
 
-  // Inner Fine Ornamental Gold Frame
-  &::before {
-    content: '';
+  @include mobile {
+    height: 460px;
+  }
+}
+
+// ==============================================
+// 1. INNER SACRED INVITATION CORE
+// ==============================================
+.inner-invitation-card {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(248, 240, 218, 0.8) 0%, transparent 60%),
+    linear-gradient(165deg, #FFFFFF 0%, #FAF6EE 55%, #F0E6D2 100%);
+  border: 2px solid rgba(212, 175, 55, 0.8);
+  border-radius: 24px;
+  padding: 3rem 2.2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0px);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 1s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+
+  .inner-card-border {
     position: absolute;
-    inset: 9px;
+    inset: 8px;
     border: 1px solid rgba(197, 155, 39, 0.4);
-    border-radius: 16px;
+    border-radius: 17px;
     pointer-events: none;
   }
 
@@ -96,187 +128,389 @@
   }
 }
 
-.card-ornament-top,
-.card-ornament-bottom {
-  display: flex;
-  justify-content: center;
-  color: $gold-rich;
-  opacity: 0.95;
-
-  .ornament-svg {
-    width: 150px;
-    height: auto;
-  }
+.opening-active .inner-invitation-card {
+  transform: translateZ(35px) scale(1.03);
+  box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
 }
 
-.bismillah-block {
-  margin: 0.8rem 0;
+.inner-ornament-top {
+  color: #C59B27;
+  margin-bottom: 0.6rem;
+  opacity: 0.95;
+}
 
-  .bismillah-arabic {
+.inner-ornament-bottom {
+  color: #C59B27;
+  margin-top: 0.8rem;
+  opacity: 0.95;
+}
+
+.inner-bismillah-block {
+  margin-bottom: 0.8rem;
+
+  .inner-bismillah-arabic {
     font-size: clamp(1.6rem, 4.5vw, 2.2rem);
-    color: $emerald-deep;
-    line-height: 1.5;
-    margin-bottom: 0.35rem;
+    color: #07231E;
     font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
   }
 
-  .bismillah-en {
-    font-size: 0.82rem;
-    color: $text-secondary;
-    letter-spacing: 0.05em;
+  .inner-bismillah-en {
+    font-size: 0.78rem;
+    color: #6B6E6A;
     font-style: italic;
+    letter-spacing: 0.04em;
     max-width: 90%;
     margin: 0 auto;
   }
 }
 
-.gold-line-separator {
+.inner-gold-separator {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  margin: 1.4rem auto;
+  gap: 0.7rem;
+  margin: 0.8rem auto;
+  width: 100%;
 
   &::before,
   &::after {
     content: '';
     height: 1px;
     flex: 1;
-    max-width: 80px;
-    background: linear-gradient(90deg, transparent, $gold-rich, transparent);
+    max-width: 70px;
+    background: linear-gradient(90deg, transparent, #C59B27, transparent);
   }
 
-  .diamond-icon {
-    color: $gold-rich;
-    font-size: 0.85rem;
+  .diamond {
+    color: #C59B27;
+    font-size: 0.8rem;
   }
 }
 
-// Royal Wax Seal / Medallion
-.wax-seal {
-  width: 86px;
-  height: 86px;
-  margin: 0.8rem auto 1.4rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #051A16 0%, #07231E 50%, #0B332B 100%);
-  border: 2.5px solid #D4AF37;
-  box-shadow: 
-    0 10px 30px rgba(4, 20, 17, 0.45),
-    0 0 20px rgba(212, 175, 55, 0.5),
-    inset 0 0 12px rgba(212, 175, 55, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+.inner-couple-block {
+  margin-bottom: 1.2rem;
 
-  .seal-inner {
+  .inner-nikah-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #8E6814;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .inner-groom,
+  .inner-bride {
+    font-size: clamp(1.4rem, 4.2vw, 1.95rem);
+    font-weight: 700;
+    color: #07231E;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .inner-ampersand {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: #C59B27;
+    margin: 0.15rem 0;
+  }
+}
+
+.inner-event-summary {
+  .inner-date {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #07231E;
+    margin-bottom: 0.2rem;
+  }
+
+  .inner-venue {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: #7D807B;
+  }
+}
+
+// ==============================================
+// 2. 3D GATEFOLD DOORS (GROOM & BRIDE)
+// ==============================================
+.gatefold-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 20;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), box-shadow 1.2s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  .door-inner {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.12) 0%, transparent 70%),
+      linear-gradient(155deg, #051A16 0%, #07231E 50%, #03100D 100%);
+    border: 2px solid rgba(212, 175, 55, 0.75);
+    padding: 2.2rem 1.4rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #FFF6DF;
-  }
+    text-align: center;
+    overflow: hidden;
 
-  .seal-monogram {
-    font-family: $font-royal;
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #FFF6DF;
-
-    .heart-symbol {
-      color: #D4AF37;
-      font-size: 0.95rem;
+    .door-gold-frame {
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(242, 222, 156, 0.35);
+      pointer-events: none;
     }
   }
 
-  .seal-sub {
-    font-family: $font-royal;
-    font-size: 0.55rem;
-    font-weight: 600;
-    letter-spacing: 0.25em;
-    color: #D4AF37;
-    margin-top: 1px;
+  &.door-left {
+    left: 0;
+    transform-origin: left center;
+    border-top-left-radius: 24px;
+    border-bottom-left-radius: 24px;
+
+    .door-inner {
+      border-top-left-radius: 24px;
+      border-bottom-left-radius: 24px;
+      border-right: 1px solid rgba(212, 175, 55, 0.5);
+      padding-right: 1.8rem;
+    }
+  }
+
+  &.door-right {
+    right: 0;
+    transform-origin: right center;
+    border-top-right-radius: 24px;
+    border-bottom-right-radius: 24px;
+
+    .door-inner {
+      border-top-right-radius: 24px;
+      border-bottom-right-radius: 24px;
+      border-left: 1px solid rgba(212, 175, 55, 0.5);
+      padding-left: 1.8rem;
+    }
   }
 }
 
-.invitation-intro {
-  margin-bottom: 2rem;
-
-  .invitation-badge {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    color: $gold-dark;
-    text-transform: uppercase;
-    margin-bottom: 0.7rem;
+// 3D Door Open Transformations
+.opening-active {
+  .door-left {
+    transform: rotateY(-130deg);
+    box-shadow: -15px 15px 40px rgba(0, 0, 0, 0.6);
   }
 
-  .couple-names {
-    font-family: $font-display-serif;
-    font-size: clamp(1.5rem, 4.8vw, 2.2rem);
-    font-weight: 700;
-    color: $emerald-deep;
-    line-height: 1.3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.15rem;
-
-    .ampersand {
-      font-family: $font-display-serif;
-      font-size: 1.4rem;
-      font-style: italic;
-      color: $gold-rich;
-      margin: 0.1rem 0;
-    }
-
-    .groom-name,
-    .bride-name {
-      display: block;
-    }
-  }
-
-  .date-location {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: $text-secondary;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-top: 0.7rem;
+  .door-right {
+    transform: rotateY(130deg);
+    box-shadow: 15px 15px 40px rgba(0, 0, 0, 0.6);
   }
 }
 
-.action-wrap {
+.door-arch-header {
+  color: #D4AF37;
+  margin-bottom: 1.4rem;
+  opacity: 0.9;
+}
+
+.door-emblem {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.7rem;
-  margin: 1.2rem 0;
+  margin-bottom: 1.4rem;
 
-  .open-btn {
+  .emblem-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid #D4AF37;
+    background: linear-gradient(135deg, #051A16 0%, #0B332B 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 175, 55, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.6rem;
+
+    .emblem-letter {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #FFF6DF;
+    }
+  }
+
+  .emblem-role {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #D4AF37;
+    text-transform: uppercase;
+  }
+}
+
+.door-name-block {
+  .door-name {
+    font-size: clamp(1.1rem, 3.2vw, 1.4rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .door-sub {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: #F2DE9C;
+    text-transform: uppercase;
+  }
+}
+
+// ==============================================
+// 3. CENTRAL 3D GOLDEN WAX SEAL
+// ==============================================
+.center-seal-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(40px);
+  z-index: 30;
+  cursor: pointer;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+
+  &:hover {
+    transform: translate(-50%, -50%) translateZ(50px) scale(1.08);
+  }
+}
+
+.opening-active .center-seal-wrapper {
+  transform: translate(-50%, -50%) translateZ(80px) scale(1.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wax-seal-3d {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .seal-glow-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.5) 0%, transparent 70%);
+    animation: pulseSealGlow 2.5s infinite ease-in-out;
+  }
+
+  .seal-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #051A16 0%, #07231E 45%, #0B332B 100%);
+    border: 3px solid #D4AF37;
+    box-shadow: 
+      0 12px 35px rgba(0, 0, 0, 0.6),
+      0 0 25px rgba(212, 175, 55, 0.6),
+      inset 0 0 15px rgba(212, 175, 55, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    .seal-ornament-ring {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .seal-initials {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #FFF6DF;
+
+      .seal-heart {
+        color: #D4AF37;
+        font-size: 0.95rem;
+      }
+    }
+
+    .seal-nikah-text {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: #D4AF37;
+      margin-top: 1px;
+    }
+
+    .seal-date {
+      font-size: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: #E8CF82;
+    }
+  }
+}
+
+@keyframes pulseSealGlow {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+// CTA Button below 3D Card
+.opening-cta-wrap {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  position: relative;
+  z-index: 25;
+
+  .open-card-btn {
     @include luxury-btn;
     width: 100%;
-    max-width: 300px;
-    padding: 1.05rem 2.2rem;
-    font-size: 0.9rem;
-    letter-spacing: 0.2em;
+    max-width: 320px;
+    padding: 1.1rem 2.4rem;
+    font-size: 0.92rem;
+    letter-spacing: 0.22em;
 
     .btn-icon {
-      width: 18px;
-      height: 18px;
       transition: transform 0.3s ease;
     }
 
     &:hover .btn-icon {
-      transform: translateX(4px);
+      transform: translateX(5px);
     }
   }
 
-  .hint-text {
-    font-size: 0.76rem;
-    color: $text-muted;
-    letter-spacing: 0.05em;
+  .card-hint {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #F2DE9C;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.9;
   }
 }

@@ -1,77 +1,178 @@
 @if (!isDisposed) {
-  <div class="opening-overlay" [class.opening-active]="isOpening" role="dialog" aria-modal="true" aria-label="Royal Wedding Invitation Opening">
-    <!-- Left & Right Gatefold Curtains -->
-    <div class="curtain curtain-left"></div>
-    <div class="curtain curtain-right"></div>
+  <div 
+    class="opening-overlay" 
+    [class.opening-active]="isOpening"
+    [class.opened-fully]="isOpened"
+    role="dialog" 
+    aria-modal="true" 
+    aria-label="3D Royal Wedding Invitation Card">
 
-    <!-- Center Luxury Invitation Card -->
-    <div class="opening-card-container">
-      <div class="opening-card">
+    <!-- Ambient Dark Velvet Vignette & Floating Golden Dust -->
+    <div class="ambient-backdrop"></div>
+    <div class="floating-sparks" aria-hidden="true">
+      <span class="spark s-1"></span>
+      <span class="spark s-2"></span>
+      <span class="spark s-3"></span>
+      <span class="spark s-4"></span>
+      <span class="spark s-5"></span>
+      <span class="spark s-6"></span>
+    </div>
+
+    <!-- 3D Perspective Viewport -->
+    <div class="card-3d-viewport">
+      <div 
+        class="card-3d-wrapper"
+        [style.transform]="'rotateX(' + cardRotateX + 'deg) rotateY(' + cardRotateY + 'deg)'">
         
-        <!-- Top Ornamental Arch & Crescent Detail -->
-        <div class="card-ornament-top">
-          <svg class="ornament-svg" width="150" height="38" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 20 Q 40 5, 80 5 Q 120 5, 150 20" stroke="currentColor" stroke-width="1.4" fill="none" />
-            <circle cx="80" cy="5" r="3" fill="currentColor" />
-            <path d="M74 15 C74 12, 86 12, 86 15 C86 21, 74 21, 74 15" stroke="currentColor" stroke-width="1" />
-            <circle cx="40" cy="12" r="1.5" fill="currentColor" />
-            <circle cx="120" cy="12" r="1.5" fill="currentColor" />
-          </svg>
-        </div>
+        <!-- ============================================== -->
+        <!-- 1. INNER SACRED INVITATION CORE (Revealed Inside) -->
+        <!-- ============================================== -->
+        <div class="inner-invitation-card">
+          <div class="inner-card-border"></div>
+          
+          <!-- Top Ornamental Arch -->
+          <div class="inner-ornament-top">
+            <svg class="arch-svg" width="160" height="40" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 25 Q 80 5, 150 25" stroke="currentColor" stroke-width="1.4" fill="none" />
+              <circle cx="80" cy="8" r="3.5" fill="currentColor" />
+              <polygon points="80,1 83,7 80,5 77,7" fill="currentColor" />
+            </svg>
+          </div>
 
-        <!-- Bismillah Calligraphy in Arabic & English -->
-        <div class="bismillah-block">
-          <p class="bismillah-arabic font-arabic">{{ content().opening.bismillah }}</p>
-          <p class="bismillah-en">{{ content().opening.bismillahEn }}</p>
-        </div>
+          <!-- Bismillah Invocations -->
+          <div class="inner-bismillah-block">
+            <p class="inner-bismillah-arabic font-arabic">{{ content().opening.bismillah }}</p>
+            <p class="inner-bismillah-en">{{ content().opening.bismillahEn }}</p>
+          </div>
 
-        <div class="gold-line-separator">
-          <span class="diamond-icon">❖</span>
-        </div>
+          <div class="inner-gold-separator">
+            <span class="diamond">❖</span>
+          </div>
 
-        <!-- Wax Seal Medallion with Initials A ♥ S -->
-        <div class="wax-seal">
-          <div class="seal-inner">
-            <span class="seal-monogram">A <span class="heart-symbol">♥</span> S</span>
-            <span class="seal-sub">NIKAH</span>
+          <!-- Couple Header -->
+          <div class="inner-couple-block">
+            <span class="inner-nikah-badge font-royal">{{ content().opening.nikahInvitation }}</span>
+            <h2 class="inner-groom font-display-serif">{{ content().opening.groomShort }}</h2>
+            <div class="inner-ampersand font-display-serif">&</div>
+            <h2 class="inner-bride font-display-serif">{{ content().opening.brideShort }}</h2>
+          </div>
+
+          <!-- Date & Venue Summary -->
+          <div class="inner-event-summary">
+            <p class="inner-date font-royal">SUNDAY, 29 NOVEMBER 2026</p>
+            <p class="inner-venue font-royal">RAJA PRABHA MAHAL • MADURAI</p>
+          </div>
+
+          <!-- Bottom Arch Ornament -->
+          <div class="inner-ornament-bottom">
+            <svg class="arch-svg" width="160" height="25" viewBox="0 0 160 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 5 Q 80 20, 150 5" stroke="currentColor" stroke-width="1.4" fill="none" />
+              <circle cx="80" cy="16" r="2.5" fill="currentColor" />
+            </svg>
           </div>
         </div>
 
-        <!-- Invitation Header & Couple Names -->
-        <div class="invitation-intro">
-          <span class="invitation-badge font-royal">{{ content().opening.nikahInvitation }}</span>
-          <h1 class="couple-names">
-            <span class="groom-name">{{ content().opening.groomShort }}</span>
-            <span class="ampersand">&</span>
-            <span class="bride-name">{{ content().opening.brideShort }}</span>
-          </h1>
-          <p class="date-location font-royal">{{ content().opening.dateBadge }}</p>
+        <!-- ============================================== -->
+        <!-- 2. LEFT 3D GATEFOLD DOOR (Groom: Aslam Bava) -->
+        <!-- ============================================== -->
+        <div class="gatefold-door door-left">
+          <div class="door-inner">
+            <div class="door-gold-frame"></div>
+            
+            <!-- Left Islamic Arch Header -->
+            <div class="door-arch-header">
+              <svg width="70" height="30" viewBox="0 0 70 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 25 Q 35 5, 65 25" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                <circle cx="35" cy="8" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <!-- Groom Monogram Emblem -->
+            <div class="door-emblem">
+              <div class="emblem-circle">
+                <span class="emblem-letter font-royal">M</span>
+              </div>
+              <span class="emblem-role font-royal">THE GROOM</span>
+            </div>
+
+            <div class="door-name-block">
+              <h3 class="door-name font-display-serif">{{ content().opening.groomShort }}</h3>
+              <p class="door-sub font-royal">B.E. (EIE)</p>
+            </div>
+
+            <div class="door-corner-filigree top-left"></div>
+            <div class="door-corner-filigree bottom-left"></div>
+          </div>
         </div>
 
-        <!-- Open Invitation Action Button -->
-        <div class="action-wrap">
-          <button 
-            type="button"
-            class="open-btn"
-            (click)="openInvitation()"
-            [attr.aria-label]="content().opening.openButton">
-            <span class="btn-text font-royal">{{ content().opening.openButton }}</span>
-            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M4 12h16M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <p class="hint-text">{{ content().opening.hint }}</p>
+        <!-- ============================================== -->
+        <!-- 3. RIGHT 3D GATEFOLD DOOR (Bride: Sumaiya)    -->
+        <!-- ============================================== -->
+        <div class="gatefold-door door-right">
+          <div class="door-inner">
+            <div class="door-gold-frame"></div>
+            
+            <!-- Right Islamic Arch Header -->
+            <div class="door-arch-header">
+              <svg width="70" height="30" viewBox="0 0 70 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 25 Q 35 5, 65 25" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                <circle cx="35" cy="8" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <!-- Bride Monogram Emblem -->
+            <div class="door-emblem">
+              <div class="emblem-circle">
+                <span class="emblem-letter font-royal">S</span>
+              </div>
+              <span class="emblem-role font-royal">THE BRIDE</span>
+            </div>
+
+            <div class="door-name-block">
+              <h3 class="door-name font-display-serif">{{ content().opening.brideShort }}</h3>
+              <p class="door-sub font-royal">B.E. (ECE), AALIMA</p>
+            </div>
+
+            <div class="door-corner-filigree top-right"></div>
+            <div class="door-corner-filigree bottom-right"></div>
+          </div>
         </div>
 
-        <!-- Bottom Delicate Border -->
-        <div class="card-ornament-bottom">
-          <svg class="ornament-svg" width="150" height="28" viewBox="0 0 160 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 10 Q 40 25, 80 25 Q 120 25, 150 10" stroke="currentColor" stroke-width="1.4" fill="none" />
-            <circle cx="80" cy="25" r="3" fill="currentColor" />
-          </svg>
+        <!-- ============================================== -->
+        <!-- 4. CENTRAL 3D GOLDEN WAX SEAL (Joining Doors) -->
+        <!-- ============================================== -->
+        <div class="center-seal-wrapper" (click)="openInvitation()">
+          <div class="wax-seal-3d">
+            <div class="seal-glow-ring"></div>
+            <div class="seal-core">
+              <div class="seal-ornament-ring">
+                <span class="seal-initials font-royal">A <span class="seal-heart">♥</span> S</span>
+                <span class="seal-nikah-text font-royal">NIKAH</span>
+                <span class="seal-date font-royal">2026</span>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
+
+      <!-- Open Invitation CTA Button & Hint -->
+      <div class="opening-cta-wrap">
+        <button 
+          type="button" 
+          class="open-card-btn"
+          (click)="openInvitation()"
+          [attr.aria-label]="content().opening.openButton">
+          <span class="btn-shine"></span>
+          <span class="btn-text font-royal">{{ content().opening.openButton }}</span>
+          <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <p class="card-hint font-royal">{{ content().opening.hint }}</p>
+      </div>
+
     </div>
+
   </div>
 }
